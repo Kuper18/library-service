@@ -5,9 +5,15 @@ name = "pypi"
 
 [packages]
 django = "*"
+djangorestframework = "*"
+djangorestframework-simplejwt = "*"
+dj-rest-auth = {extras = ["with-social"], version = "*"}
+psycopg = {extras = ["binary"], version = "*"}
 
 [dev-packages]
 ruff = "*"
+drf-spectacular = "*"
+djangorestframework-stubs = "*"
 
 [requires]
 python_version = "3.14"
