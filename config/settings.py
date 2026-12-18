@@ -192,7 +192,7 @@ SIMPLE_JWT = {
 
 REST_AUTH = {
     # Serializers
-    "LOGIN_SERIALIZER": "dj_rest_auth.serializers.LoginSerializer",
+    "LOGIN_SERIALIZER": "user.serializers.LoginSerializer",
     "TOKEN_SERIALIZER": "dj_rest_auth.serializers.TokenSerializer",
     "JWT_SERIALIZER": "dj_rest_auth.serializers.JWTSerializer",
     "JWT_SERIALIZER_WITH_EXPIRATION": "dj_rest_auth.serializers.JWTSerializerWithExpiration",
@@ -218,7 +218,7 @@ REST_AUTH = {
     "JWT_AUTH_REFRESH_COOKIE": "refresh-token",
     "JWT_AUTH_REFRESH_COOKIE_PATH": "/",
     "JWT_AUTH_SECURE": False,
-    "JWT_AUTH_HTTPONLY": False,
+    "JWT_AUTH_HTTPONLY": True,
     "JWT_AUTH_SAMESITE": "Lax",
     "JWT_AUTH_COOKIE_DOMAIN": None,
     "JWT_AUTH_RETURN_EXPIRATION": False,
