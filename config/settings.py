@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "allauth",
     "allauth.account",
+    "allauth.socialaccount",
     "rest_framework",
     "dj_rest_auth",
     "dj_rest_auth.registration",
@@ -170,7 +171,7 @@ REST_AUTH = {
     # Permissions
     "REGISTER_PERMISSION_CLASSES": ("rest_framework.permissions.AllowAny",),
     # Token
-    "TOKEN_MODEL": "rest_framework.authtoken.models.Token",
+    "TOKEN_MODEL": None,
     "TOKEN_CREATOR": "dj_rest_auth.utils.default_create_token",
     # Behavior
     "PASSWORD_RESET_USE_SITES_DOMAIN": False,
@@ -195,3 +196,8 @@ REST_AUTH = {
     "PASSKEY_RP_ORIGINS": None,
     "PASSKEY_CHALLENGE_TIMEOUT": 300,
 }
+
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+ACCOUNT_LOGIN_METHODS = {"email"}
