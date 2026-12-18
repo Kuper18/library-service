@@ -145,12 +145,12 @@ MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "OPTIONS": {
-            "host": "localhost",
+            "host": "mailpit",
             "use_tls": False,
             "use_ssl": False,
             "username": "",
             "password": "",
-            "port": 1026,
+            "port": 1025,
             "timeout": 10,
         },
     },
