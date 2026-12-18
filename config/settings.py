@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "dj_rest_auth",
     "dj_rest_auth.registration",
+    "drf_spectacular",
     "user",
 ]
 
@@ -147,6 +148,28 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "dj_rest_auth.jwt_auth.JWTCookieAuthentication",
     ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Library API Service",
+    "DESCRIPTION": "REST API for library service.",
+    "VERSION": "1.0.0",
+    "SERVERS": [
+        {
+            "url": "http://127.0.0.1:8000",
+            "description": "Local development",
+        },
+    ],
+    "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
+    "SWAGGER_UI_SETTINGS": {
+        "deepLinking": True,
+        "defaultModelRendering": "model",
+        "persistAuthorization": True,
+        "defaultModelsExpandDepth": 2,
+        "defaultModelExpandDepth": 2,
+        "filter": True,
+    },
 }
 
 SIMPLE_JWT = {
