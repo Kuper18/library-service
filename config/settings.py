@@ -193,42 +193,17 @@ SIMPLE_JWT = {
 REST_AUTH = {
     # Serializers
     "LOGIN_SERIALIZER": "user.serializers.LoginSerializer",
-    "TOKEN_SERIALIZER": "dj_rest_auth.serializers.TokenSerializer",
-    "JWT_SERIALIZER": "dj_rest_auth.serializers.JWTSerializer",
-    "JWT_SERIALIZER_WITH_EXPIRATION": "dj_rest_auth.serializers.JWTSerializerWithExpiration",
-    "JWT_TOKEN_CLAIMS_SERIALIZER": "rest_framework_simplejwt.serializers.TokenObtainPairSerializer",
-    "USER_DETAILS_SERIALIZER": "dj_rest_auth.serializers.UserDetailsSerializer",
-    "PASSWORD_RESET_SERIALIZER": "dj_rest_auth.serializers.PasswordResetSerializer",
-    "PASSWORD_RESET_CONFIRM_SERIALIZER": "dj_rest_auth.serializers.PasswordResetConfirmSerializer",
-    "PASSWORD_CHANGE_SERIALIZER": "dj_rest_auth.serializers.PasswordChangeSerializer",
     "REGISTER_SERIALIZER": "user.serializers.RegisterSerializer",
-    # Permissions
-    "REGISTER_PERMISSION_CLASSES": ("rest_framework.permissions.AllowAny",),
     # Token
     "TOKEN_MODEL": None,
-    "TOKEN_CREATOR": "dj_rest_auth.utils.default_create_token",
     # Behavior
-    "PASSWORD_RESET_USE_SITES_DOMAIN": False,
-    "OLD_PASSWORD_FIELD_ENABLED": False,
-    "LOGOUT_ON_PASSWORD_CHANGE": False,
-    "SESSION_LOGIN": True,
     "USE_JWT": True,
-    # JWT
     "JWT_AUTH_COOKIE": "access-token",
     "JWT_AUTH_REFRESH_COOKIE": "refresh-token",
-    "JWT_AUTH_REFRESH_COOKIE_PATH": "/",
+    "JWT_AUTH_REFRESH_COOKIE_PATH": "/api/auth/token/refresh/",
     "JWT_AUTH_SECURE": False,
     "JWT_AUTH_HTTPONLY": True,
     "JWT_AUTH_SAMESITE": "Lax",
-    "JWT_AUTH_COOKIE_DOMAIN": None,
-    "JWT_AUTH_RETURN_EXPIRATION": False,
-    "JWT_AUTH_COOKIE_USE_CSRF": False,
-    "JWT_AUTH_COOKIE_ENFORCE_CSRF_ON_UNAUTHENTICATED": False,
-    # Passkeys (requires dj_rest_auth.passkeys)
-    "PASSKEY_RP_ID": None,
-    "PASSKEY_RP_NAME": None,
-    "PASSKEY_RP_ORIGINS": None,
-    "PASSKEY_CHALLENGE_TIMEOUT": 300,
 }
 
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
