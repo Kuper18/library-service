@@ -224,4 +224,6 @@ CELERY_TASK_TIME_LIMIT = 30 * 60
 CELERY_TASK_SERIALIZER = "json"
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_BROKER_URL = f"redis://:{redis_password}@{redis_host}:{redis_port}/1"
-CELERY_RESULT_BACKEND = f"redis://:{redis_password}@{redis_host}:{redis_port}/2"
+CELERY_RESULT_BACKEND = (
+    f"redis://:{redis_password}@{redis_host}:{redis_port}/2"
+)
