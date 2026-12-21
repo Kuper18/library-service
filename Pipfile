@@ -9,11 +9,13 @@ djangorestframework = "*"
 djangorestframework-simplejwt = "*"
 dj-rest-auth = {extras = ["with-social"], version = "*"}
 psycopg = {extras = ["binary"], version = "*"}
+celery = "*"
 
 [dev-packages]
 ruff = "*"
 drf-spectacular = "*"
 djangorestframework-stubs = "*"
+celery-types = "*"
 
 [requires]
 python_version = "3.14"
