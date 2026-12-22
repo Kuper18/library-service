@@ -11,11 +11,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import sys
 from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+TESTING = "test" in sys.argv or "PYTEST_VERSION" in os.environ
 
 
 # Quick-start development settings - unsuitable for production
@@ -28,10 +30,6 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 APP_ENV = os.environ.get("APP_ENV")
 IS_DEV = APP_ENV == "development"
 DEBUG = IS_DEV
-
-DEBUG_TOOLBAR_CONFIG = {
-    "SHOW_TOOLBAR_CALLBACK": "debug_toolbar.middleware.show_toolbar_with_docker",
-}
 
 ALLOWED_HOSTS = []
 
@@ -53,17 +51,43 @@ INSTALLED_APPS = [
     "rest_framework",
     "dj_rest_auth",
     "dj_rest_auth.registration",
-    "drf_spectacular",
     "django_filters",
     "user",
     "book",
-    "debug_toolbar",
 ]
+
+if IS_DEV and not TESTING:
+    INSTALLED_APPS += ["debug_toolbar", "drf_spectacular"]
+    DEBUG_TOOLBAR_CONFIG = {
+        "SHOW_TOOLBAR_CALLBACK": "debug_toolbar.middleware.show_toolbar_with_docker",
+    }
+    INTERNAL_IPS = [
+        "127.0.0.1",
+    ]
+    SPECTACULAR_SETTINGS = {
+        "TITLE": "Library API Service",
+        "DESCRIPTION": "REST API for library service.",
+        "VERSION": "1.0.0",
+        "SERVERS": [
+            {
+                "url": "http://127.0.0.1:8000",
+                "description": "Local development",
+            },
+        ],
+        "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
+        "SWAGGER_UI_SETTINGS": {
+            "deepLinking": True,
+            "defaultModelRendering": "model",
+            "persistAuthorization": True,
+            "defaultModelsExpandDepth": 2,
+            "defaultModelExpandDepth": 2,
+            "filter": True,
+        },
+    }
 
 SITE_ID = 1
 
 MIDDLEWARE = [
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -74,9 +98,11 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
 ]
 
-INTERNAL_IPS = [
-    "127.0.0.1",
-]
+if IS_DEV and not TESTING:
+    MIDDLEWARE.insert(
+        0,
+        "debug_toolbar.middleware.DebugToolbarMiddleware",
+    )
 
 ROOT_URLCONF = "config.urls"
 
@@ -172,33 +198,17 @@ MAILERS = {
 
 DEFAULT_FROM_EMAIL = "admin@test.com"
 
-REST_FRAMEWORK = {
+REST_FRAMEWORK: dict[str, tuple[str] | list[str] | dict[str, str] | str] = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "dj_rest_auth.jwt_auth.JWTCookieAuthentication",
     ],
-    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
-SPECTACULAR_SETTINGS = {
-    "TITLE": "Library API Service",
-    "DESCRIPTION": "REST API for library service.",
-    "VERSION": "1.0.0",
-    "SERVERS": [
-        {
-            "url": "http://127.0.0.1:8000",
-            "description": "Local development",
-        },
-    ],
-    "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
-    "SWAGGER_UI_SETTINGS": {
-        "deepLinking": True,
-        "defaultModelRendering": "model",
-        "persistAuthorization": True,
-        "defaultModelsExpandDepth": 2,
-        "defaultModelExpandDepth": 2,
-        "filter": True,
-    },
-}
+if IS_DEV:
+    REST_FRAMEWORK["DEFAULT_SCHEMA_CLASS"] = (
+        "drf_spectacular.openapi.AutoSchema"
+    )
+
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
