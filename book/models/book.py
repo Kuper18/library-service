@@ -10,12 +10,14 @@ class Book(models.Model):
     title = models.CharField(max_length=100)
     inventory = models.PositiveIntegerField(validators=[MinValueValidator(0)])
     daily_fee = models.DecimalField(max_digits=5, decimal_places=2)
-    author = models.ForeignKey(
+    authors = models.ManyToManyField(
         "Author",
-        on_delete=models.PROTECT,
         related_name="books",
     )
     cover = models.CharField(max_length=4, choices=Cover)
+
+    class Meta:
+        ordering = ["title"]
 
     def __str__(self):
         return self.title
