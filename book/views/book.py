@@ -1,5 +1,7 @@
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
 
+from book.filters import BookFilter
 from book.models import Book
 from book.serializers import BookSerializer
 from book.serializers.book import BookListSerializer
@@ -11,6 +13,8 @@ class BookViewSet(viewsets.ModelViewSet):
     queryset = Book.objects.all()
     permission_classes = (IsAdminOrReadOnly,)
     pagination_class = PageNumberPagination
+    filter_backends = (DjangoFilterBackend,)
+    filterset_class = BookFilter
 
     def get_serializer_class(self):
         serializer = BookListSerializer

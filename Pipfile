@@ -11,6 +11,7 @@ dj-rest-auth = {extras = ["with-social"], version = "*"}
 psycopg = {extras = ["binary"], version = "*"}
 celery = "*"
 redis = "*"
+django-filter = "*"
 
 [dev-packages]
 ruff = "*"
