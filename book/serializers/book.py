@@ -8,10 +8,18 @@ class BookSerializer(serializers.ModelSerializer):
         model = Book
         fields = (
             "id",
-            "author",
+            "authors",
             "cover",
             "daily_fee",
             "title",
             "inventory",
         )
         read_only_fields = ("id",)
+
+
+class BookListSerializer(BookSerializer):
+    authors = serializers.SlugRelatedField(
+        many=True,
+        read_only=True,
+        slug_field="full_name",
+    )
