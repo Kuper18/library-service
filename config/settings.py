@@ -213,3 +213,18 @@ ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_ADAPTER = "user.adapters.CeleryAccountAdapter"
+
+# celery config
+redis_port = os.environ.get("REDIS_PORT")
+redis_host = os.environ.get("REDIS_HOST")
+redis_password = os.environ.get("REDIS_PASSWORD")
+CELERY_TIMEZONE = "Europe/Kiev"
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_TIME_LIMIT = 30 * 60
+CELERY_TASK_SERIALIZER = "json"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_BROKER_URL = f"redis://:{redis_password}@{redis_host}:{redis_port}/1"
+CELERY_RESULT_BACKEND = (
+    f"redis://:{redis_password}@{redis_host}:{redis_port}/2"
+)
