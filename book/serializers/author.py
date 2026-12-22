@@ -10,5 +10,6 @@ class AuthorSerializer(serializers.ModelSerializer):
             "id",
             "first_name",
             "last_name",
+            "full_name",
         )
-        read_only_fields = ("id",)
+        read_only_fields = ("id", "full_name")

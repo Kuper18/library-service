@@ -24,10 +24,11 @@ from drf_spectacular.views import (
 )
 from rest_framework import routers
 
-from book.views import BookViewSet
+from book.views import AuthorViewSet, BookViewSet
 
 router = routers.DefaultRouter()
 router.register("books", BookViewSet)
+router.register("authors", AuthorViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
