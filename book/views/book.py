@@ -17,3 +17,11 @@ class BookViewSet(viewsets.ModelViewSet):
             serializer = BookSerializer
 
         return serializer
+
+    def get_queryset(self):
+        queryset = self.queryset
+
+        if self.action in ("list", "retrieve"):
+            queryset = queryset.prefetch_related("authors")
+
+        return queryset
