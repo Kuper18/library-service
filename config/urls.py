@@ -22,6 +22,12 @@ from drf_spectacular.views import (
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
+from rest_framework import routers
+
+from book.views import BookViewSet
+
+router = routers.DefaultRouter()
+router.register("books", BookViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -38,4 +44,5 @@ urlpatterns = [
         SpectacularRedocView.as_view(url_name="schema"),
         name="redoc",
     ),
+    path("api/", include(router.urls)),
 ]

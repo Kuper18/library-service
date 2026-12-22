@@ -1,0 +1,17 @@
+from rest_framework import viewsets
+
+from book.models import Book
+from book.serializers import BookSerializer
+from book.serializers.book import BookListSerializer
+
+
+class BookViewSet(viewsets.ModelViewSet):
+    queryset = Book.objects.all()
+
+    def get_serializer_class(self):
+        serializer = BookListSerializer
+
+        if self.action in ("create", "update", "partial_update"):
+            serializer = BookSerializer
+
+        return serializer
