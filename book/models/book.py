@@ -9,7 +9,7 @@ class Book(models.Model):
 
     title = models.CharField(max_length=100)
     inventory = models.PositiveIntegerField(validators=[MinValueValidator(0)])
-    fee = models.DecimalField(max_digits=5, decimal_places=2)
+    daily_fee = models.DecimalField(max_digits=5, decimal_places=2)
     author = models.ForeignKey(
         "Author",
         on_delete=models.PROTECT,
