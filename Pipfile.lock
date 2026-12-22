@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "a57a8f37291e3639ff67946453170a0397fc241cad4bc19208b98314bbe7aea6"
+            "sha256": "c400c7d92a14e4b1999840657c4724af2c12975eb2436381da892fe8d70fe8ca"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -772,6 +772,15 @@
             "index": "pypi",
             "markers": "python_version >= '3.12'",
             "version": "==6.1.4"
+        },
+        "django-debug-toolbar": {
+            "hashes": [
+                "sha256:d9a4cef937196542421425470d5b2c27227c0639f3820ce8e8823ce6884a3a40",
+                "sha256:dd4c46764442f2f0f6df4cc82bd115c49f7c7b5fedbd3173d5cb65f5af34b0b7"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.10'",
+            "version": "==9.0.0"
         },
         "django-stubs": {
             "hashes": [
