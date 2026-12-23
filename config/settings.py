@@ -20,6 +20,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TESTING = "test" in sys.argv or "PYTEST_VERSION" in os.environ
 
 
+def env_bool(name: str, default: bool = False) -> bool:
+    return os.environ.get(name, str(default)).strip().lower() in (
+        "1",
+        "true",
+    )
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -185,18 +192,18 @@ MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "OPTIONS": {
-            "host": "mailpit",
-            "use_tls": False,
-            "use_ssl": False,
-            "username": "",
-            "password": "",
-            "port": 1025,
+            "host": os.environ.get("EMAIL_HOST"),
+            "use_tls": env_bool("EMAIL_USE_TLS"),
+            "use_ssl": env_bool("EMAIL_USE_SSL"),
+            "username": os.environ.get("EMAIL_HOST_USER"),
+            "password": os.environ.get("EMAIL_HOST_PASSWORD"),
+            "port": int(os.environ.get("EMAIL_PORT", 1025)),
             "timeout": 10,
         },
     },
 }
 
-DEFAULT_FROM_EMAIL = "admin@test.com"
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL")
 
 REST_FRAMEWORK: dict[str, tuple[str] | list[str] | dict[str, str] | str] = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
