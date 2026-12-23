@@ -12,6 +12,7 @@ psycopg = {extras = ["binary"], version = "*"}
 celery = "*"
 redis = "*"
 django-filter = "*"
+python-dotenv = "*"
 
 [dev-packages]
 ruff = "*"
@@ -19,6 +20,9 @@ drf-spectacular = "*"
 djangorestframework-stubs = "*"
 celery-types = "*"
 django-debug-toolbar = "*"
+pytest-env = "*"
+pytest-django = "*"
+pytest = "*"
 
 [requires]
 python_version = "3.14"

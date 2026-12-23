@@ -17,15 +17,10 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
-from drf_spectacular.views import (
-    SpectacularAPIView,
-    SpectacularRedocView,
-    SpectacularSwaggerView,
-)
 from rest_framework import routers
 
 from book.views import AuthorViewSet, BookViewSet
-from config.settings import IS_DEV
+from config.settings import IS_DEV, TESTING
 
 router = routers.DefaultRouter()
 router.register("books", BookViewSet)
@@ -39,7 +34,11 @@ urlpatterns = [
 ]
 
 if IS_DEV:
-    from debug_toolbar.toolbar import debug_toolbar_urls
+    from drf_spectacular.views import (
+        SpectacularAPIView,
+        SpectacularRedocView,
+        SpectacularSwaggerView,
+    )
 
     patters = [
         path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
@@ -56,4 +55,8 @@ if IS_DEV:
     ]
 
     urlpatterns += patters
-    urlpatterns += debug_toolbar_urls()
+
+    if not TESTING:
+        from debug_toolbar.toolbar import debug_toolbar_urls
+
+        urlpatterns += debug_toolbar_urls()
