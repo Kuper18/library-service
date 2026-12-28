@@ -20,11 +20,13 @@ from django.urls import include, path
 from rest_framework import routers
 
 from book.views import AuthorViewSet, BookViewSet
+from borrowing.views import BorrowingViewSet
 from config.settings import IS_DEV, TESTING
 
 router = routers.DefaultRouter()
-router.register("books", BookViewSet)
 router.register("authors", AuthorViewSet)
+router.register("books", BookViewSet)
+router.register("borrowings", BorrowingViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
