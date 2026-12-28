@@ -12,12 +12,12 @@ class Borrowing(models.Model):
     )
     book = models.ForeignKey(
         "book.Book",
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="borrowings",
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="borrowings",
     )
 
