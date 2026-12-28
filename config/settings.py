@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     "django_filters",
     "user",
     "book",
+    "borrowing",
 ]
 
 if IS_DEV and not TESTING:

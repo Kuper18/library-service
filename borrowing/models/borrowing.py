@@ -11,7 +11,7 @@ class Borrowing(models.Model):
         blank=True,
     )
     book = models.ForeignKey(
-        "Book",
+        "book.Book",
         on_delete=models.CASCADE,
         related_name="borrowings",
     )
