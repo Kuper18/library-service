@@ -1,0 +1,2 @@
+from .borrowing import BorrowingDetailSerializer as BorrowingDetailSerializer
+from .borrowing import BorrowingSerializer as BorrowingSerializer

@@ -17,7 +17,7 @@ class BorrowingSerializer(serializers.ModelSerializer):
         read_only_fields = (
             "id",
             "borrow_date",
-            "expected_return_date",
+            "actual_return_date",
         )
 
 
